@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart - Lenskart{% endblock %}
+
+{% block content %}
+<section class="cart-section">
+    <div class="container">
+        <h1 class="section-title">Shopping Cart</h1>
+        
+        {% if cart_items %}
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+            <!-- Cart Items -->
+            <div class="cart-items">
+                <h2 style="margin-bottom: 20px;">Cart Items ({{ cart_items|length }})</h2>
+                
+                {% for item in cart_items %}
+                <div class="cart-item">
+                    <img src="{{ item.image }}" alt="{{ item.name }}" class="cart-item-image">
+                    
+                    <div class="cart-item-info">
+                        <h3>{{ item.name }}</h3>
+                        <p style="color: #7f8c8d; margin: 5px 0;">
+                            {{ item.color }} • {{ item.frame_type }} • {{ item.gender }}
+                        </p>
+                        <div class="product-price" style="margin-top: 10px;">
+                            <span class="current-price">₹{{ item.price }}</span>
+                            <span class="original-price">₹{{ item.original_price }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-item-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="updateCartQuantity({{ item.id }}, {{ item.quantity - 1 }})">-</button>
+                            <input type="number" class="quantity-input" value="{{ item.quantity }}" readonly>
+                            <button class="quantity-btn" onclick="updateCartQuantity({{ item.id }}, {{ item.quantity + 1 }})">+</button>
+                        </div>
+                        
+                        <div style="text-align: right;">
+                            <div style="font-weight: bold; font-size: 1.2rem; margin-bottom: 10px;">
+                                ₹{{ item.subtotal }}
+                            </div>
+                            <button class="remove-btn" onclick="removeFromCart({{ item.id }})">
+                                🗑️ Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Cart Summary -->
+            <div>
+                <div class="cart-summary">
+                    <h2 style="margin-bottom: 20px;">Order Summary</h2>
+                    
+                    <div class="summary-row">
+                        <span>Subtotal ({{ cart_items|length }} items)</span>
+                        <span>₹{{ total }}</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span style="color: #27ae60;">
+                            {% if total >= 1000 %}
+                                FREE
+                            {% else %}
+                                ₹100
+                            {% endif %}
+                        </span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Tax (18% GST)</span>
+                        <span>₹{{ (total * 0.18)|int }}</span>
+                    </div>
+                    
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span>₹{{ (total * 1.18 + (0 if total >= 1000 else 100))|int }}</span>
+                    </div>
+                    
+                    {% if total < 1000 %}
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin: 20px 0; font-size: 0.9rem;">
+                        💡 Add ₹{{ 1000 - total }} more to get FREE shipping!
+                    </div>
+                    {% endif %}
+                    
+                    <button class="btn" style="width: 100%; margin-top: 20px; padding: 15px;">
+                        Proceed to Checkout
+                    </button>
+                    
+                    <a href="/products" style="display: block; text-align: center; margin-top: 15px; color: #00bac6; text-decoration: none;">
+                        ← Continue Shopping
+                    </a>
+                </div>
+                
+                <!-- Trust Badges -->
+                <div style="margin-top: 20px; padding: 20px; background: white; border-radius: 10px;">
+                    <h4 style="margin-bottom: 15px;">Safe & Secure</h4>
+                    <div style="display: grid; gap: 10px; font-size: 0.9rem;">
+                        <div>🔒 Secure Payment</div>
+                        <div>✓ 100% Authentic</div>
+                        <div>↩️ Easy Returns</div>
+                        <div>📦 Fast Delivery</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% else %}
+        <!-- Empty Cart -->
+        <div class="empty-cart">
+            <div class="empty-cart-icon">🛒</div>
+            <h2>Your cart is empty</h2>
+            <p>Looks like you haven't added anything to your cart yet</p>
+            <a href="/products" class="btn" style="margin-top: 30px;">Start Shopping</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Recommended Products -->
+{% if cart_items %}
+<section class="categories" style="background: #f8f9fa;">
+    <div class="container">
+        <h2 class="section-title">Frequently Bought Together</h2>
+        <div class="category-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div class="category-card">
+                <div style="font-size: 3rem; margin-bottom: 10px;">🧼</div>
+                <h4>Lens Cleaning Kit</h4>
+                <p style="color: #00bac6; font-weight: bold;">₹200</p>
+                <button class="btn" style="margin-top: 10px; padding: 8px 20px; font-size: 0.9rem;">Add</button>
+            </div>
+            <div class="category-card">
+                <div style="font-size: 3rem; margin-bottom: 10px;">👜</div>
+                <h4>Premium Case</h4>
+                <p style="color: #00bac6; font-weight: bold;">₹300</p>
+                <button class="btn" style="margin-top: 10px; padding: 8px 20px; font-size: 0.9rem;">Add</button>
+            </div>
+            <div class="category-card">
+                <div style="font-size: 3rem; margin-bottom: 10px;">🧴</div>
+                <h4>Anti-Fog Spray</h4>
+                <p style="color: #00bac6; font-weight: bold;">₹250</p>
+                <button class="btn" style="margin-top: 10px; padding: 8px 20px; font-size: 0.9rem;">Add</button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

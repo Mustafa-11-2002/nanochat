@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - Lenskart{% endblock %}
+
+{% block content %}
+<section class="product-detail">
+    <div class="container">
+        <div class="product-detail-grid">
+            <!-- Product Image -->
+            <div>
+                <img src="{{ product.image }}" alt="{{ product.name }}" class="product-detail-image">
+                <div style="display: flex; gap: 10px; margin-top: 20px; justify-content: center;">
+                    <button class="btn btn-secondary" style="flex: 1;">📸 Virtual Try-On</button>
+                    <button class="btn btn-secondary" style="flex: 1;">🏠 Home Trial</button>
+                </div>
+            </div>
+            
+            <!-- Product Info -->
+            <div class="product-detail-info">
+                <h1>{{ product.name }}</h1>
+                
+                <div class="product-rating" style="font-size: 1.1rem; margin: 15px 0;">
+                    <span class="stars">⭐ {{ product.rating }}</span>
+                    <span class="reviews">({{ product.reviews }} reviews)</span>
+                </div>
+                
+                <div class="product-price" style="margin: 25px 0;">
+                    <span class="current-price" style="font-size: 2rem;">₹{{ product.price }}</span>
+                    <span class="original-price" style="font-size: 1.2rem;">₹{{ product.original_price }}</span>
+                    <span class="discount" style="font-size: 1rem;">{{ product.discount }}% OFF</span>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 20px 0;">
+                    <p style="color: #27ae60; font-weight: 600;">✓ In Stock - Ready to Ship</p>
+                    <p style="color: #7f8c8d; font-size: 0.9rem; margin-top: 5px;">Free shipping on orders above ₹1000</p>
+                </div>
+                
+                <div style="margin: 25px 0;">
+                    <h3 style="margin-bottom: 15px;">Product Details</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <strong>Color:</strong> {{ product.color }}
+                        </div>
+                        <div>
+                            <strong>Frame Type:</strong> {{ product.frame_type }}
+                        </div>
+                        <div>
+                            <strong>Gender:</strong> {{ product.gender }}
+                        </div>
+                        <div>
+                            <strong>Material:</strong> {{ product.material }}
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin: 25px 0;">
+                    <h3 style="margin-bottom: 15px;">Description</h3>
+                    <p style="color: #7f8c8d; line-height: 1.8;">{{ product.description }}</p>
+                </div>
+                
+                <div style="margin: 25px 0;">
+                    <h3 style="margin-bottom: 15px;">Key Features</h3>
+                    <ul class="product-features">
+                        {% for feature in product.features %}
+                        <li>{{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                
+                <div class="quantity-selector">
+                    <label style="font-weight: 600;">Quantity:</label>
+                    <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                    <input type="number" id="quantityInput" class="quantity-input" value="1" min="1" max="10">
+                    <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                </div>
+                
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button class="btn" style="flex: 2;" onclick="addToCartWithQuantity()">
+                        🛒 Add to Cart
+                    </button>
+                    <button class="btn btn-secondary" style="flex: 1;">
+                        ❤️ Wishlist
+                    </button>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <h4 style="margin-bottom: 15px;">Why Buy From Us?</h4>
+                    <div style="display: grid; gap: 10px;">
+                        <div>✓ 14-day easy return policy</div>
+                        <div>✓ 1-year warranty on frames</div>
+                        <div>✓ Free eye checkup at home</div>
+                        <div>✓ 100% authentic products</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Related Products -->
+        {% if related_products %}
+        <div style="margin-top: 80px;">
+            <h2 class="section-title">You May Also Like</h2>
+            <div class="product-grid">
+                {% for product in related_products %}
+                <div class="product-card" onclick="window.location.href='/product/{{ product.id }}'">
+                    <img src="{{ product.image }}" alt="{{ product.name }}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <div class="product-rating">
+                            <span class="stars">⭐ {{ product.rating }}</span>
+                            <span class="reviews">({{ product.reviews }})</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹{{ product.price }}</span>
+                            <span class="original-price">₹{{ product.original_price }}</span>
+                            <span class="discount">{{ product.discount }}% OFF</span>
+                        </div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart({{ product.id }})">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function addToCartWithQuantity() {
+    const quantity = parseInt(document.getElementById('quantityInput').value);
+    addToCart({{ product.id }}, quantity);
+}
+</script>
+{% endblock %}

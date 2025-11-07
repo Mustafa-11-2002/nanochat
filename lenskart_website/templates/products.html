@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Products - Lenskart{% endblock %}
+
+{% block content %}
+<section class="products-section">
+    <div class="container">
+        <h1 class="section-title">
+            {% if category == 'eyeglasses' %}
+                Eyeglasses Collection
+            {% elif category == 'sunglasses' %}
+                Sunglasses Collection
+            {% elif category == 'contact-lenses' %}
+                Contact Lenses
+            {% elif category == 'accessories' %}
+                Accessories
+            {% else %}
+                All Products
+            {% endif %}
+        </h1>
+        
+        <!-- Filters -->
+        <div class="filters">
+            <button class="filter-btn {% if category == 'all' %}active{% endif %}" onclick="filterProducts('all')">
+                All Products
+            </button>
+            <button class="filter-btn {% if category == 'eyeglasses' %}active{% endif %}" onclick="filterProducts('eyeglasses')">
+                Eyeglasses
+            </button>
+            <button class="filter-btn {% if category == 'sunglasses' %}active{% endif %}" onclick="filterProducts('sunglasses')">
+                Sunglasses
+            </button>
+            <button class="filter-btn {% if category == 'contact-lenses' %}active{% endif %}" onclick="filterProducts('contact-lenses')">
+                Contact Lenses
+            </button>
+            <button class="filter-btn {% if category == 'accessories' %}active{% endif %}" onclick="filterProducts('accessories')">
+                Accessories
+            </button>
+        </div>
+        
+        <!-- Product Count -->
+        <div style="margin-bottom: 20px; color: #7f8c8d;">
+            Showing {{ products|length }} products
+        </div>
+        
+        <!-- Products Grid -->
+        {% if products %}
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card" onclick="window.location.href='/product/{{ product.id }}'">
+                <img src="{{ product.image }}" alt="{{ product.name }}" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <div class="product-rating">
+                        <span class="stars">⭐ {{ product.rating }}</span>
+                        <span class="reviews">({{ product.reviews }})</span>
+                    </div>
+                    <div style="margin: 10px 0; font-size: 0.9rem; color: #7f8c8d;">
+                        <span>{{ product.color }}</span> • 
+                        <span>{{ product.frame_type }}</span> • 
+                        <span>{{ product.gender }}</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹{{ product.price }}</span>
+                        <span class="original-price">₹{{ product.original_price }}</span>
+                        <span class="discount">{{ product.discount }}% OFF</span>
+                    </div>
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart({{ product.id }})">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-cart">
+            <div class="empty-cart-icon">📦</div>
+            <h2>No products found</h2>
+            <p>Try adjusting your filters or browse all products</p>
+            <a href="/products" class="btn" style="margin-top: 20px;">View All Products</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Info Banner -->
+<section class="categories" style="background: #f8f9fa; padding: 40px 0;">
+    <div class="container">
+        <div class="category-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 10px;">📸</div>
+                <h4>Virtual Try-On</h4>
+                <p style="font-size: 0.9rem; color: #7f8c8d;">See how they look on you</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 10px;">🏠</div>
+                <h4>Home Trial</h4>
+                <p style="font-size: 0.9rem; color: #7f8c8d;">Try 5 frames at home</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 10px;">👨‍⚕️</div>
+                <h4>Eye Test</h4>
+                <p style="font-size: 0.9rem; color: #7f8c8d;">Free eye checkup</p>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 10px;">🎁</div>
+                <h4>Warranty</h4>
+                <p style="font-size: 0.9rem; color: #7f8c8d;">1 year warranty</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>Find Your Perfect Eyewear</h1>
+        <p>Discover the latest trends in eyeglasses, sunglasses, and contact lenses</p>
+        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px;">
+            <a href="/products?category=eyeglasses" class="btn">Shop Eyeglasses</a>
+            <a href="/products?category=sunglasses" class="btn btn-secondary">Shop Sunglasses</a>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories">
+    <div class="container">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="filterProducts('eyeglasses')">
+                <div class="category-icon">👓</div>
+                <h3>Eyeglasses</h3>
+                <p>Stylish frames for everyday wear</p>
+            </div>
+            
+            <div class="category-card" onclick="filterProducts('sunglasses')">
+                <div class="category-icon">🕶️</div>
+                <h3>Sunglasses</h3>
+                <p>Protect your eyes in style</p>
+            </div>
+            
+            <div class="category-card" onclick="filterProducts('contact-lenses')">
+                <div class="category-icon">👁️</div>
+                <h3>Contact Lenses</h3>
+                <p>Comfortable daily & monthly lenses</p>
+            </div>
+            
+            <div class="category-card" onclick="filterProducts('accessories')">
+                <div class="category-icon">🎒</div>
+                <h3>Accessories</h3>
+                <p>Cases, cleaning kits & more</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="products-section">
+    <div class="container">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="product-grid">
+            {% for product in featured_products %}
+            <div class="product-card" onclick="window.location.href='/product/{{ product.id }}'">
+                <img src="{{ product.image }}" alt="{{ product.name }}" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <div class="product-rating">
+                        <span class="stars">⭐ {{ product.rating }}</span>
+                        <span class="reviews">({{ product.reviews }} reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">₹{{ product.price }}</span>
+                        <span class="original-price">₹{{ product.original_price }}</span>
+                        <span class="discount">{{ product.discount }}% OFF</span>
+                    </div>
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart({{ product.id }})">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="/products" class="btn">View All Products</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="categories" style="background: white;">
+    <div class="container">
+        <h2 class="section-title">Why Choose Lenskart?</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-icon">🚚</div>
+                <h3>Free Shipping</h3>
+                <p>On orders above ₹1000</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">↩️</div>
+                <h3>Easy Returns</h3>
+                <p>14-day return policy</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">✅</div>
+                <h3>Quality Assured</h3>
+                <p>100% authentic products</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">💳</div>
+                <h3>Secure Payment</h3>
+                <p>Safe & secure checkout</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Virtual Try-On Banner -->
+<section class="hero" style="padding: 60px 0;">
+    <div class="container">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Try Before You Buy</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 30px;">Use our virtual try-on feature to see how frames look on you</p>
+        <a href="/products" class="btn btn-secondary">Try Now</a>
+    </div>
+</section>
+{% endblock %}
